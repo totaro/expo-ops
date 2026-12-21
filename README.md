@@ -1,84 +1,71 @@
-## ExpoOps9: Real-Time Exhibition Build & AI Floor Plan Tracker
+# ExpoOps9: Exhibition Build & AI Floor Plan Tracker
 
-Live Production Demo: https://expo-ops-nine.vercel.app
-(Public visitors can explore all halls in Demo Supervisor (Read-Only) mode or test live booth workflows under any Trade Worker role without a PIN.)
+**Live App:** [expo-ops-nine.vercel.app](https://expo-ops-nine.vercel.app)  
+*Open the link to browse all halls in read-only Supervisor mode or test live booth updates as any trade worker without a PIN.*
 
-📋 Executive Summary
+---
 
-ExpoOps9 is a full-stack, mobile-first production tracking platform designed specifically for large-scale exhibition and trade show construction.
-Built from firsthand experience working on the exhibition floor (combining 25+ years of web development background with 4 years of hands-on exhibition carpet installation and booth construction), the application solves a critical operational bottleneck: coordinating dozens of interdependent work crews across multiple exhibition halls in real time.
-Instead of relying on static paper floor plans, fragmented WhatsApp messages, or rigid waterfall task trackers that fail on real construction sites, ExpoOps9 converts raw exhibition floor plan drawings into an interactive, real-time digital twin using multimodal AI—and tracks progress across 9 distinct operational roles (7 construction trades + Full Admin Supervisor + Read-Only Demo Supervisor).
+## Overview
 
-📸 Visual Tour
+**ExpoOps9** is a mobile-first web platform built for managing large trade show builds. Drawing on 25+ years of web development and 4 years on the show floor installing carpets and building booths, it solves a core site bottleneck: keeping dozens of interdependent crews aligned across multiple halls.
 
-Note: Screenshots below illustrate the live cloud-synced workspace running real multi-hall floor plans (Halls A, C, and E).
+Instead of static paper maps or scattered chat messages, ExpoOps9 turns raw hall drawings into a live digital map using multimodal AI and coordinates progress across **9 operational roles** (7 trade stages, Read-Only Supervisor, and PIN-protected Admin).
 
-Supervisor Command View	Multi-Hall Exhibition Overview
-	7-stage hall metrics, active crews, danger zones & blockers
-	Cross-hall progress rollup across Halls A, C, and E
+---
 
-📸 Visual TourExport to Sheets
+## Visual Tour
 
-Field Crew & Color-Coded Map	Multimodal AI Booth Detection
-	Role-specific status colors: Locked, Ready, Claimed, Done, Blocked
-	Few-shot Gemini Vision extraction + interactive bounding-box editor
+### Supervisor Dashboard & Multi-Hall Rollup
+![Supervisor Dashboard](docs/screenshots/supervisor-overview.png)
+*Live stage percentages, active crew filters, overhead danger zones, and site blockers.*
 
-Table 2Export to Sheets
+![Multi-Hall Overview](docs/screenshots/all-halls.png)
+*Combined readiness metrics across Halls A, C, and E.*
 
-Mobile-First Field Experience
-Zero-overflow responsive UI built for smartphones on the hall floor
+### Field Crew Map & AI Booth Detection
+![Field Crew Map](docs/screenshots/crew-workflow.png)
+*Color-coded booth states for trades: Locked, Ready, Claimed, Completed, and Blocked.*
 
-Table 3Export to Sheets
+![AI Booth Detection](docs/screenshots/ai-detection-editor.png)
+*Few-shot Gemini Vision booth extraction paired with an interactive boundary editor.*
 
-🏗 System Architecture & Tech Stack
+### Smartphone Field View
+![Mobile Field View](docs/screenshots/mobile-field-view.png)
+*Responsive layout engineered for one-handed use on the exhibition floor.*
 
-Show Code
-Download diagram SVG
+---
 
-Core Technologies
+## Architecture & Stack
 
-• Frontend: React 19, TypeScript, Vite, Tailwind CSS, custom interactive SVG pan/zoom canvas with rubber-band multi-select.
-• AI Vision Pipeline: Google Gemini Multimodal API (@google/genai) with client-side canvas downscaling and few-shot visual reference prompting.
-• Backend & Security: Vercel Serverless Functions (api/verify-pin.ts, api/analyze-floor-plan.ts), constant-time PIN comparison, IP rate limiting, and signed 12-hour HMAC Bearer session tokens.
-• Database & Realtime: Supabase PostgreSQL, Supabase Realtime (postgres_changes), and Supabase Storage.
+* **Frontend:** React, TypeScript, Vite, Tailwind CSS, and an interactive SVG pan/zoom canvas with drag-selection.
+* **AI Vision:** Google Gemini Multimodal API with client-side image resizing and few-shot reference prompts.
+* **Serverless API & Auth:** Vercel Functions (`api/verify-pin.ts`, `api/analyze-floor-plan.ts`), constant-time PIN verification, IP rate limiting, and signed 12-hour Bearer tokens.
+* **Cloud Database:** Supabase PostgreSQL, Realtime subscriptions, and Storage buckets for floor plan images.
 
-⚙️ Real-World Construction Logic ("The 9 Roles")
+---
 
-Exhibition construction does not follow a textbook waterfall schedule. ExpoOps9 models the actual logistics of the hall floor:
-1. Global Gatekeeper — 1. Hall Layout & Measurement: A hall-wide master switch. Until floor layout measurements are marked complete, all downstream trades remain locked.
-2. Zone Logistics & Real-World Override — 2. Overhead Trusses:
-	• Truss crews use rubber-band drag-selection on the map to clear overhead zones or mark Active Lift / Danger Zones (hard red safety lock).
-	• Supervisor "Work Alongside Trusses" Toggle: Because floor crews frequently enter the hall while perimeter trusses are still being rigged, Supervisors can enable Open Hall / Work Alongside Trusses—unlocking safe zones for floor crews with an active-work warning badge while keeping active lift zones strictly locked in red.
-3. Sequential Booth Trades (3. Electrical → 4. Carpeting → 5. Construction → 6. Lighting → 7. Furniture):
-	• Partial Completion Exception: Stage 5 (Booth Construction) supports a Built – Graphics Pending state (rendered with a distinct dashed border), immediately unlocking Stage 6 (Booth Lighting) so electricians can mount lights while waiting for delayed wall graphics.
-	• Multi-Crew Coordination (20+ Crews): Work pairs (e.g., Crew 1–20 or custom pair names) can Claim / Start Work on a booth (turning it Blue on the map so other crews avoid duplicate trips) or receive direct assignments from the Supervisor.
-	• Blocker Reporting: Any worker can flag a booth with a red Blocker and site note (e.g., "Missing power drop under carpet"), alerting Supervisors immediately.
-4. Role-Based Access Control (8. Demo Supervisor & 9. Full Admin Supervisor):
-	• Demo Supervisor (Read-Only): Publicly accessible without a PIN so recruiters and stakeholders can inspect full hall analytics, crew filters, and multi-hall summaries safely.
-	• Full Admin Supervisor (PIN-Protected): Unlocks AI floor plan scanning, bounding-box editing, event/hall creation, and global override switches.
+## Site Workflow ("The 9 Roles")
 
-🛠 Repository Structure
+1. **Hall Layout & Measurement:** Master switch that locks downstream trades until floor measurements are cleared.
+2. **Overhead Trusses:** Crews drag-select zones to clear rigging or mark red danger zones; Supervisors can toggle an override allowing floor teams to work safely alongside perimeter rigging.
+3. **Sequential Trades (Electrical, Carpeting, Construction, Lighting, Furniture):**
+   * *Graphics-Pending Exception:* Booth construction supports a dashed-border partial state that unlocks lighting early while delayed wall graphics arrive.
+   * *Multi-Crew Claims:* Pairs claim booths (turning them blue) to prevent duplicate trips across large halls.
+   * *Blocker Flags:* Any worker can mark a booth red with a site note for immediate Supervisor visibility.
+4. **Supervisor Views:** Public read-only demo access for stakeholders, plus PIN-locked Admin access for AI scanning, map editing, and event creation.
 
-Show Code
-Download diagram SVG
+---
 
-⚠️ Engineering Lessons: Auditing AI Vision & Generative Drift
+## Key Engineering Takeaways
 
-Developing ExpoOps9 reinforced several critical lessons about building reliable AI-powered software:
-1. Solving the "OCR Label Trap" with Few-Shot Visual Grounding:
-Out of the box, vision models tend to return tight bounding boxes around booth ID text labels (e.g., "A440") rather than the physical booth perimeter, or confuse interior carpet codes (e.g., "713m", "415m") with booth numbers—especially in halls where booth numbers are printed outside the booth border (such as Halls C and E). Combining a cropped visual reference image (few-shot) with explicit negative constraints in the system prompt solved both issues across 390+ real booths.
-2. Preventing Prompt Regression During Iterative UI Sprints:
-During rapid feature iterations, AI coding assistants can inadvertently overwrite or weaken backend system instructions. Locking high-priority detection rules in the backend schema and persisting hall-specific legend instructions alongside the data prevented regression.
-3. Production Security Audit Before Deployment:
-Before deploying to Vercel, the codebase underwent a full security audit: removing development PIN fallbacks, replacing raw PIN storage with signed 12-hour Bearer session tokens, adding client-side image downscaling to stay within API rate/token limits, and isolating serverless functions under api/ with zero cross-directory runtime import issues.
+* **Few-Shot Visual Grounding:** Pairing cropped reference images with negative prompt rules prevented the vision model from boxing only text labels or misreading carpet codes printed inside booths.
+* **Prompt Stability:** Storing hall-specific legend instructions alongside hall records prevented regressions during rapid UI updates.
+* **Hardened Deployment:** Replaced raw PIN storage with signed session tokens and isolated serverless handlers inside `api/` for clean Vercel builds.
 
-🚀 Local Setup & Deployment
+---
 
-1. Clone the repository:bash
-git clone https://github.com/totaro/expo-ops.git
-cd expo-ops
-npm install
-Use code with caution.
-2. Configure environment variables:
-Copy .env.example to .env and populate:
-	• GEMINI_API_KEY — Google Gemini API key
+## Quick Start
+
+1. Clone the repository: `git clone https://github.com/totaro/expo-ops.git` and run `npm install`.
+2. Copy `.env.example` to `.env` and add `GEMINI_API_KEY`, `ADMIN_PIN`, `VITE_SUPABASE_URL`, and `VITE_SUPABASE_ANON_KEY`.
+3. Start the dev server with `npm run dev`.
