@@ -9,14 +9,14 @@ import {
   handleVerifySessionRequest,
   pruneExpiredPinAttempts,
   verifyAdminAccess,
-} from "./api/_lib/auth";
+} from "./api/_lib/auth.js";
 import {
   formatGeminiError,
   MODELS_WITHOUT_THINKING_CONFIG,
   runBoothDetection,
   validateAnalyzeRequestBody,
-} from "./api/_lib/floorPlan";
-import type { NormalizedBooth } from "./api/_lib/floorPlan";
+} from "./api/_lib/floorPlan.js";
+import type { NormalizedBooth } from "./api/_lib/floorPlan.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

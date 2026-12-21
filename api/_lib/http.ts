@@ -1,4 +1,4 @@
-import type { IncomingMessage, ServerResponse } from "http";
+import type { IncomingMessage, ServerResponse } from "node:http";
 
 export interface ApiRequest extends IncomingMessage {
   body?: unknown;
@@ -8,6 +8,7 @@ export interface ApiRequest extends IncomingMessage {
 export type ApiResponse = ServerResponse;
 
 export function sendJson(res: ApiResponse, statusCode: number, data: unknown): void {
+  if (res.writableEnded || res.headersSent) return;
   res.setHeader("Cache-Control", "no-store");
   res.statusCode = statusCode;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -16,7 +17,7 @@ export function sendJson(res: ApiResponse, statusCode: number, data: unknown): v
 
 export function readHeader(req: ApiRequest, name: string): string {
   const lower = name.toLowerCase();
-  const value = req.headers[lower];
+  const value = req.headers?.[lower];
   if (typeof value === "string") return value.trim();
   if (Array.isArray(value) && typeof value[0] === "string") return value[0].trim();
   return "";
@@ -34,41 +35,66 @@ export function getClientIp(req: ApiRequest): string {
 }
 
 export async function readJsonBody(req: ApiRequest): Promise<unknown> {
-  if (req.body !== undefined) {
+  if (req.body !== undefined && req.body !== null) {
     if (typeof req.body === "string") {
+      const trimmed = req.body.trim();
+      if (!trimmed) return {};
       try {
-        return JSON.parse(req.body);
+        return JSON.parse(trimmed);
       } catch {
         return null;
       }
     }
     if (Buffer.isBuffer(req.body)) {
+      const text = req.body.toString("utf8").trim();
+      if (!text) return {};
       try {
-        return JSON.parse(req.body.toString("utf8"));
+        return JSON.parse(text);
       } catch {
         return null;
       }
     }
-    return req.body;
+    if (typeof req.body === "object") {
+      return req.body;
+    }
+    return null;
   }
 
-  return new Promise((resolve, reject) => {
+  if (req.readableEnded) {
+    return {};
+  }
+
+  return new Promise((resolve) => {
     const chunks: Buffer[] = [];
+    let settled = false;
+    const finish = (value: unknown) => {
+      if (settled) return;
+      settled = true;
+      resolve(value);
+    };
+
     req.on("data", (chunk: Buffer | string) => {
       chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
     });
     req.on("end", () => {
       if (chunks.length === 0) {
-        resolve({});
+        finish({});
+        return;
+      }
+      const text = Buffer.concat(chunks).toString("utf8").trim();
+      if (!text) {
+        finish({});
         return;
       }
       try {
-        resolve(JSON.parse(Buffer.concat(chunks).toString("utf8")));
+        finish(JSON.parse(text));
       } catch {
-        resolve(null);
+        finish(null);
       }
     });
-    req.on("error", reject);
+    req.on("error", () => {
+      finish(null);
+    });
   });
 }
 

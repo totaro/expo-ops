@@ -1,12 +1,12 @@
-import { verifyAdminAccess } from "./_lib/auth";
+import { verifyAdminAccess } from "./_lib/auth.js";
 import {
   formatGeminiError,
   MODELS_WITHOUT_THINKING_CONFIG,
   runBoothDetection,
   validateAnalyzeRequestBody,
-} from "./_lib/floorPlan";
-import { readJsonBody, requirePostMethod, sendJson } from "./_lib/http";
-import type { ApiRequest, ApiResponse } from "./_lib/http";
+} from "./_lib/floorPlan.js";
+import { readJsonBody, requirePostMethod, sendJson } from "./_lib/http.js";
+import type { ApiRequest, ApiResponse } from "./_lib/http.js";
 
 // Extend execution budget on Vercel where supported (Fluid Compute / Pro).
 export const maxDuration = 60;
@@ -15,40 +15,40 @@ export default async function handler(
   req: ApiRequest,
   res: ApiResponse
 ): Promise<void> {
-  if (!requirePostMethod(req, res)) return;
-
-  const accessCheck = verifyAdminAccess(req);
-  if (!accessCheck.ok) {
-    sendJson(res, accessCheck.status, { error: accessCheck.error });
-    return;
-  }
-
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey) {
-    sendJson(res, 500, {
-      error:
-        "GEMINI_API_KEY is not configured on the server. Add it in your Vercel Environment Variables.",
-    });
-    return;
-  }
-
-  const rawBody = await readJsonBody(req);
-  if (rawBody === null) {
-    sendJson(res, 400, { error: "Invalid JSON request body." });
-    return;
-  }
-
-  const validated = validateAnalyzeRequestBody(rawBody);
-  if (!validated.ok) {
-    sendJson(res, validated.status, { error: validated.error });
-    return;
-  }
-
-  const { floorPlan, referenceExample, instructions, model, thinkingLevel } =
-    validated.value;
   const startedAt = Date.now();
-
   try {
+    if (!requirePostMethod(req, res)) return;
+
+    const accessCheck = verifyAdminAccess(req);
+    if (!accessCheck.ok) {
+      sendJson(res, accessCheck.status, { error: accessCheck.error });
+      return;
+    }
+
+    const apiKey = process.env.GEMINI_API_KEY?.trim();
+    if (!apiKey) {
+      sendJson(res, 500, {
+        error:
+          "GEMINI_API_KEY is not configured on the server. Add it in your Vercel Environment Variables.",
+      });
+      return;
+    }
+
+    const rawBody = await readJsonBody(req);
+    if (rawBody === null) {
+      sendJson(res, 400, { error: "Invalid JSON request body." });
+      return;
+    }
+
+    const validated = validateAnalyzeRequestBody(rawBody);
+    if (!validated.ok) {
+      sendJson(res, validated.status, { error: validated.error });
+      return;
+    }
+
+    const { floorPlan, referenceExample, instructions, model, thinkingLevel } =
+      validated.value;
+
     const booths = await runBoothDetection(
       apiKey,
       model,

@@ -1,6 +1,6 @@
-import crypto from "crypto";
-import { getClientIp, readHeader, readJsonBody, sendJson } from "./http";
-import type { ApiRequest, ApiResponse } from "./http";
+import crypto from "node:crypto";
+import { getClientIp, readHeader, readJsonBody, sendJson } from "./http.js";
+import type { ApiRequest, ApiResponse } from "./http.js";
 
 const PIN_RATE_LIMIT_WINDOW_MS = 60 * 1000;
 const PIN_RATE_LIMIT_MAX_ATTEMPTS = 12;
@@ -147,13 +147,21 @@ export async function handleVerifyPinRequest(
   }
 
   const body = await readJsonBody(req);
+  const headerPin = readSubmittedPin(req);
+  if (body === null && !headerPin) {
+    sendJson(res, 400, {
+      ok: false,
+      error: "Invalid JSON request body.",
+    });
+    return;
+  }
   const bodyPin =
     body &&
     typeof body === "object" &&
     typeof (body as { pin?: unknown }).pin === "string"
       ? (body as { pin: string }).pin.trim()
       : "";
-  const submitted = readSubmittedPin(req) || bodyPin;
+  const submitted = headerPin || bodyPin;
   const configuredPin = getConfiguredAdminPin();
 
   if (!configuredPin) {
