@@ -45,7 +45,7 @@ Instead of static paper maps or scattered chat messages, ExpoOps9 turns raw hall
 ---
 
 ## Repository Structure
-
+```text
 ├── README.md <- Project showcase and technical documentation
 ├── api/
 │ ├── _lib/serverAuth.ts <- Constant-time PIN check, rate limiter & signed Bearer tokens
@@ -60,7 +60,7 @@ Instead of static paper maps or scattered chat messages, ExpoOps9 turns raw hall
 ├── server.ts <- Local Express server for development parity
 ├── .env.example <- Environment variable template
 └── vercel.json <- Production SPA and serverless API routing
-
+```
 ---
 
 ## Site Workflow ("The 9 Roles")
