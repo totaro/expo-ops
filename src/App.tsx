@@ -3272,30 +3272,6 @@ export default function App() {
               )
             )}
           </div>
-
-          {/* Inline Color Legend */}
-          <div className="hidden items-center gap-3 text-[11px] font-medium text-slate-600 2xl:flex whitespace-nowrap shrink-0">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-xs border border-slate-500 bg-slate-300" />
-              Locked
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-xs border border-amber-600 bg-amber-300" />
-              Ready
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-xs border border-blue-700 bg-blue-400" />
-              In Progress
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-xs border border-emerald-700 bg-emerald-400" />
-              Done
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-xs border border-red-700 bg-red-400" />
-              Danger / Blocked
-            </span>
-          </div>
         </div>
 
         {/* Compact Supervisor Hall Progress Bar */}

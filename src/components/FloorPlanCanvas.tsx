@@ -1392,6 +1392,103 @@ export function FloorPlanCanvas({
             )}
           </button>
         </div>
+
+        {/* Compact Map Color Legend Strip */}
+        {floorPlan && (
+          <div
+            role="note"
+            aria-label="Map color legend"
+            className="flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-100 pt-2 text-[11px] font-medium text-slate-600"
+          >
+            {activeRole === "supervisor" ? (
+              <>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 shrink-0 rounded-full border border-amber-600 bg-amber-400"
+                  />
+                  <span>Not Started</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 shrink-0 rounded-full border border-blue-700 bg-blue-500"
+                  />
+                  <span>In Progress</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 shrink-0 rounded-[2px] border-[1.5px] border-dashed border-emerald-700 bg-emerald-400/50"
+                  />
+                  <span>Graphics Pending</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 shrink-0 rounded-full border border-emerald-700 bg-emerald-500"
+                  />
+                  <span>Completed</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 shrink-0 rounded-full border border-red-700 bg-red-500"
+                  />
+                  <span>Blocked / Danger</span>
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 shrink-0 rounded-full border border-slate-500 bg-slate-400"
+                  />
+                  <span>Locked</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 shrink-0 rounded-full border border-amber-600 bg-amber-400"
+                  />
+                  <span>Ready</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 shrink-0 rounded-full border border-blue-700 bg-blue-500"
+                  />
+                  <span>Claimed / Active</span>
+                </span>
+                <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span
+                      aria-hidden="true"
+                      className="h-2.5 w-2.5 shrink-0 rounded-full border border-emerald-700 bg-emerald-500"
+                    />
+                    <span>Completed</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-normal text-slate-500 whitespace-nowrap">
+                    (
+                    <span
+                      aria-hidden="true"
+                      className="inline-block h-2 w-2 shrink-0 rounded-[2px] border-[1.5px] border-dashed border-emerald-700 bg-emerald-400/50"
+                    />
+                    dashed = Graphics Pending)
+                  </span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 shrink-0 rounded-full border border-red-700 bg-red-500"
+                  />
+                  <span>Blocked / Danger</span>
+                </span>
+              </>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Main Viewport Stage */}
