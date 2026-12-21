@@ -1,0 +1,8 @@
+{
+  "name": "Exhibition Booth Detector",
+  "description": "Test and verify spatial exhibition booth detection and booth number extraction from hall floor plans using Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
