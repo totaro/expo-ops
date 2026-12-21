@@ -44,6 +44,25 @@ Instead of static paper maps or scattered chat messages, ExpoOps9 turns raw hall
 
 ---
 
+## Repository Structure
+
+├── README.md <- Project showcase and technical documentation
+├── api/
+│ ├── _lib/serverAuth.ts <- Constant-time PIN check, rate limiter & signed Bearer tokens
+│ ├── verify-pin.ts <- Serverless endpoint for Admin PIN login
+│ └── analyze-floor-plan.ts <- Protected Gemini Vision floor plan detection endpoint
+├── docs/screenshots/ <- Live UI and mobile workflow captures
+├── src/
+│ ├── components/ <- Modular UI panels, map canvas, modals & drawers
+│ ├── types/booth.ts <- TypeScript models for events, halls, booths & 7 stages
+│ ├── utils/ <- Workflow engine, image resizer, Supabase & local storage
+│ └── App.tsx <- Main state management and responsive layout
+├── server.ts <- Local Express server for development parity
+├── .env.example <- Environment variable template
+└── vercel.json <- Production SPA and serverless API routing
+
+---
+
 ## Site Workflow ("The 9 Roles")
 
 1. **Hall Layout & Measurement:** Master switch that locks downstream trades until floor measurements are cleared.
