@@ -106,9 +106,14 @@ import type {
 
 interface StartJobResponse {
   jobId?: string;
-  status?: string;
+  status?: "running" | "completed" | "failed";
   statusText?: string;
+  booths?: DetectedBooth[];
+  model?: string;
+  reasoningDepth?: string;
+  durationMs?: number;
   error?: string;
+  details?: string;
 }
 
 interface PollJobResponse {
@@ -2302,9 +2307,35 @@ export default function App() {
       }
 
       if (!startResponse.ok) {
+        if (startPayload.details && startPayload.details !== startPayload.error) {
+          setErrorDetails(startPayload.details);
+        }
         throw new Error(
           startPayload.error || `Analysis failed with status ${startResponse.status}.`
         );
+      }
+
+      // Support synchronous responses from stateless serverless environments (e.g., Vercel)
+      if (startPayload.status === "completed") {
+        const detected = Array.isArray(startPayload.booths)
+          ? startPayload.booths.map((b) => ({
+              ...b,
+              status: normalizeBoothStatus(b.status),
+            }))
+          : [];
+        setBooths(detected);
+        setZoneSelectedIndices([]);
+        setDurationMs(
+          typeof startPayload.durationMs === "number" ? startPayload.durationMs : null
+        );
+        setActiveModel(startPayload.model ?? selectedModel);
+        setActiveReasoningDepth(startPayload.reasoningDepth ?? null);
+        setHasAnalyzed(true);
+        setShowOverlay(true);
+        if (typeof window === "undefined" || window.innerWidth >= 1024) {
+          setIsDrawerOpen(true);
+        }
+        return;
       }
 
       if (!startPayload.jobId) {
