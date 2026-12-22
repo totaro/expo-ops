@@ -107,6 +107,11 @@ Rather than focusing on manual boilerplate syntax, this project demonstrates how
 * **Hardened Deployment:** Replaced raw PIN storage with signed session tokens and isolated serverless handlers inside `api/` for clean Vercel builds.
 
 ---
+## User Manual
+
+For a step-by-step walkthrough of all roles and controls, see the [User Manual](USERMANUAL.md)
+
+---
 
 ## Quick Start
 
