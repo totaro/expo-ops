@@ -55,6 +55,17 @@ Instead of picking a database arbitrarily, **Supabase (PostgreSQL)** was chosen 
 
 ---
 
+## Security & API Protection (Security-by-Design)
+
+Because **ExpoOps9** is deployed as a publicly accessible live demo, the architecture enforces strict boundaries between public exploration and protected administrative/AI operations:
+
+* **Zero Client-Side Secret Exposure:** `GEMINI_API_KEY` and `ADMIN_PIN` are stored strictly in server-side environment variables and never bundled into the frontend client. All multimodal AI requests are proxied through a protected Vercel Serverless function (`api/analyze-floor-plan.ts`).
+* **Signed 12-Hour Session Tokens (No Raw PIN in Browser):** Admin authentication (`api/verify-pin.ts`) validates credentials using constant-time comparison (`crypto.timingSafeEqual`) and issues a signed HMAC-SHA256 Bearer token (`12h` expiration), keeping the raw Admin PIN out of `localStorage` and `sessionStorage`.
+* **Brute-Force & Quota Protection:** Includes per-IP rate limiting on PIN verification attempts, client-side canvas image downscaling to prevent token/payload abuse, and strict server-side payload validation.
+* **Safe Public Demo Mode (Read-Only):** Visitors can inspect all halls, live Supabase Realtime updates, and trade workflows without a PIN, while all destructive actions (creating/deleting events or halls, editing boundaries, and triggering Gemini Vision API calls) remain locked behind Admin authentication.
+
+---
+
 ## Repository Structure
 ```text
 ├── README.md <- Project showcase and technical documentation
