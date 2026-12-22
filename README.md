@@ -7,7 +7,7 @@
 
 ## Overview
 
-**ExpoOps9** is a mobile-first web platform built for managing large trade show builds. Drawing on 25+ years of web development and 4 years on the show floor installing carpets and building booths, it solves a core site bottleneck: keeping dozens of interdependent crews aligned across multiple halls.
+**ExpoOps9** is a mobile-first web platform built for managing large trade show builds. Drawing on 20+ years of web development and over 3 years on the show floor installing carpets and building booths, it solves a core site bottleneck: keeping dozens of interdependent crews aligned across multiple halls.
 
 Instead of static paper maps or scattered chat messages, ExpoOps9 turns raw hall drawings into a live digital map using multimodal AI and coordinates progress across **9 operational roles** (7 trade stages, Read-Only Supervisor, and PIN-protected Admin).
 
