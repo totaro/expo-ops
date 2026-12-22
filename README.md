@@ -75,6 +75,20 @@ Instead of static paper maps or scattered chat messages, ExpoOps9 turns raw hall
 
 ---
 
+## AI-Assisted Development Process (48-Hour Agile Build)
+
+Rather than focusing on manual boilerplate syntax, this project demonstrates how **Product Sense, System Architecture, UX/UI Clarity, and Prompt/AI Engineering** accelerate delivery when orchestrating specialized AI tools across an **Agile sprint workflow**:
+
+* **Human-Led Architecture & Product Sense:** Translated 4 years of firsthand exhibition floor experience and 25+ years of web/UX background into concrete domain rules, data models (`Events → Halls → Booths`), and mobile-first ergonomics.
+* **Dual-AI Orchestration:** Partnered with **Google Gemini (AI Assistant)** for architectural planning, structured prompt engineering, and test/audit checklists while driving **Google AI Studio** for rapid iterative code generation.
+* **7 Iterative Agile Sprints (Concept to Cloud in 2 Days):**
+  1. **Sprints 1–2:** Multimodal Gemini Vision floor plan detection (few-shot grounding) & interactive SVG bounding-box editor.
+  2. **Sprints 3–4:** 9-role construction state machine, supervisor overrides, multi-hall scaling, and zero-overflow mobile UI.
+  3. **Sprints 5–7:** PIN-protected Full Admin vs. public Read-Only Demo mode, 20+ crew booth claiming, Supabase PostgreSQL/Realtime sync, and multi-event hierarchy.
+  4. **Final Audit & Deployment:** Pre-deployment code cleanup, removal of fallback secrets, signed 12-hour Bearer session tokens, and Vercel Serverless deployment.
+
+---
+
 ## Key Engineering Takeaways
 
 * **Few-Shot Visual Grounding:** Pairing cropped reference images with negative prompt rules prevented the vision model from boxing only text labels or misreading carpet codes printed inside booths.
