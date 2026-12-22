@@ -44,6 +44,17 @@ Instead of static paper maps or scattered chat messages, ExpoOps9 turns raw hall
 
 ---
 
+## Why Supabase? (Architectural Decision)
+
+Instead of picking a database arbitrarily, **Supabase (PostgreSQL)** was chosen over NoSQL alternatives (such as Firebase Firestore) based on four concrete requirements of this system:
+
+* **Relational Hierarchy & Filtering:** The 3-tier domain model (`Exhibition Events → Halls → Booths`) maps naturally to PostgreSQL tables with indexed `event_id` lookups and structured `JSONB` booth state—making cross-hall rollups and crew-specific filtering clean and predictable.
+* **Built-In WebSocket Realtime:** Subscribing directly to `postgres_changes` updates all connected supervisor and field crew screens in under a second without building custom socket servers.
+* **Integrated Object Storage:** High-resolution floor plan drawings are stored in a public Supabase Storage bucket (`floor-plans`), keeping database rows lightweight by storing only image URLs rather than multi-megabyte base64 strings.
+* **Open-Source Portability & Predictable Free Tier:** Standard PostgreSQL avoids vendor lock-in while providing generous database, realtime, and storage limits without surprise billing risks during public portfolio demos.
+
+---
+
 ## Repository Structure
 ```text
 ├── README.md <- Project showcase and technical documentation
